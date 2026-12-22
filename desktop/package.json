@@ -1,8 +1,8 @@
 {
-  "name": "gowa-desktop",
+  "name": "wablast-desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "GOWA Desktop for Windows",
+  "description": "WABLAST - WhatsApp Marketing & Messaging Desktop",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "npm run build:backend && concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
@@ -29,16 +29,28 @@
     "wait-on": "^8.0.0"
   },
   "build": {
-    "appId": "com.gowa.desktop",
-    "productName": "GOWA Desktop",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "appId": "com.wablast.desktop",
+    "productName": "WABLAST",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
     "extraResources": [
-      { "from": "build/gowa.exe", "to": "backend/gowa.exe" }
+      {
+        "from": "build/gowa.exe",
+        "to": "backend/gowa.exe"
+      }
     ],
     "win": {
-      "target": ["nsis"],
-      "artifactName": "GOWA-Desktop-Setup-${version}.${ext}"
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "WABLAST-Setup-${version}.${ext}",
+      "icon": "assets/wablast.ico"
     },
     "nsis": {
       "oneClick": false,
