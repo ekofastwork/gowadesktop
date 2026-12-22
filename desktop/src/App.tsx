@@ -13,8 +13,10 @@ export default function App() {
 
     const check = async () => {
       try {
-        const response = await fetch(`${SERVER_URL}/health`, { cache: "no-store" });
-        if (active && response.ok) {
+        // The root route confirms that Fiber is listening. /health is a
+        // WhatsApp readiness probe and can return 503 before a device connects.
+        const response = await fetch(SERVER_URL, { cache: "no-store" });
+        if (active && response.status < 500) {
           setReady(true);
           setChecking(false);
           return;
@@ -70,7 +72,7 @@ export default function App() {
             </span>
           </div>
           <div className="status">{ready
-            ? "Backend GOWA aktif dan siap digunakan."
+            ? "Backend GOWA aktif. Jika belum ada perangkat WhatsApp, hubungkan melalui dashboard."
             : "Sedang menunggu backend Go menyala. Proses pertama dapat membutuhkan waktu lebih lama."}
           </div>
           <button className="launch-button" disabled={!ready} onClick={() => setDashboard(true)}>
